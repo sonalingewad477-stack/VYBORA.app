@@ -38,5 +38,30 @@ nav{position:fixed;bottom:0;left:0;width:100%;background:#151020;padding:20px;di
 <span>⌕ Search</span>
 <span>♫ Library</span>
 </nav>
+  
+<!-- VYBORA Firebase SDK -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+  import { getAuth } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+  import { getFirestore } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+  import { getStorage } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-storage.js";
+
+  const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "YOUR_AUTH_DOMAIN",
+    projectId: "YOUR_PROJECT_ID",
+    storageBucket: "YOUR_STORAGE_BUCKET",
+    messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+    appId: "YOUR_APP_ID"
+  };
+
+  const app = initializeApp(firebaseConfig);
+
+  window.vyboraAuth = getAuth(app);
+  window.vyboraDB = getFirestore(app);
+  window.vyboraStorage = getStorage(app);
+
+  console.log("VYBORA Firebase connected!");
+</script>
 </body>
 </html>
