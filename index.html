@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,199 +5,790 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#09080d">
 <title>VYBORA — Music Beyond</title>
+
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
 :root{--bg:#09080d;--panel:#17141e;--purple:#a855f7;--muted:#9993a4}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font-family:Inter,Arial,sans-serif;padding-bottom:125px}
-button,input{font:inherit}button{cursor:pointer}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#fff;font-family:Inter,Arial,sans-serif;padding-bottom:125px}
+button,input{font:inherit}
+button{cursor:pointer}
+
 header{height:75px;padding:0 22px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:8;background:#09080df2;backdrop-filter:blur(20px);border-bottom:1px solid #ffffff10}
-.logo{font-size:27px;font-weight:900;letter-spacing:-2px}.logo span{color:#bb76ff}.avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#d39aff,#6c26c7);font-weight:800}
-.header-actions{display:flex;align-items:center;gap:10px}.account-btn{border:1px solid #49335b;background:#21192a;color:#e8d5fa;padding:10px 13px;border-radius:22px;font-size:11px;font-weight:700}
-main{max-width:950px;margin:auto;padding:20px}.eyebrow{font-size:10px;letter-spacing:3px;color:#b88bdf;font-weight:700}
-h1{font-size:clamp(32px,7vw,43px);letter-spacing:-2px;margin:12px 0 7px}.subtitle{font-size:13px;color:var(--muted)}
-.search{display:flex;gap:9px;margin:25px 0}.search input{flex:1;min-width:0;background:var(--panel);border:1px solid #30283a;border-radius:14px;padding:15px;color:white;outline:none}.search input:focus{border-color:var(--purple)}
+.logo{font-size:27px;font-weight:900;letter-spacing:-2px}
+.logo span{color:#bb76ff}
+.avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#d39aff,#6c26c7);font-weight:800}
+.header-actions{display:flex;align-items:center;gap:10px}
+.account-btn{border:1px solid #49335b;background:#21192a;color:#e8d5fa;padding:10px 13px;border-radius:22px;font-size:11px;font-weight:700}
+
+main{max-width:950px;margin:auto;padding:20px}
+.eyebrow{font-size:10px;letter-spacing:3px;color:#b88bdf;font-weight:700}
+h1{font-size:clamp(32px,7vw,43px);letter-spacing:-2px;margin:12px 0 7px}
+.subtitle{font-size:13px;color:var(--muted)}
+
+.search{display:flex;gap:9px;margin:25px 0}
+.search input{flex:1;min-width:0;background:var(--panel);border:1px solid #30283a;border-radius:14px;padding:15px;color:white;outline:none}
+.search input:focus{border-color:var(--purple)}
 .search button,.primary{border:0;background:linear-gradient(120deg,#a855f7,#792ad2);color:white;padding:14px 19px;border-radius:13px;font-weight:800}
+
 .hero{position:relative;overflow:hidden;border-radius:23px;min-height:275px;padding:27px;display:flex;align-items:end;background:linear-gradient(0deg,#100818 0%,#10081877 60%,transparent),url('https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=1100') center/cover;border:1px solid #ffffff15}
-.hero h2{font-size:clamp(34px,7vw,48px);line-height:1.05;letter-spacing:-2px;margin:12px 0}.hero p{font-size:12px;color:#ddd}.hero button{border:0;background:white;color:#171020;border-radius:30px;padding:13px 20px;font-weight:800;margin-top:10px}
-.section{margin-top:35px;scroll-margin-top:90px}.heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}.heading h2{font-size:19px;letter-spacing:-.6px;margin:0}.heading span{font-size:10px;color:#c58aff}
-.scroller{display:flex;gap:15px;overflow-x:auto;scrollbar-width:none}.scroller::-webkit-scrollbar{display:none}.album{width:145px;flex:0 0 145px;cursor:pointer}.album img{width:145px;height:145px;object-fit:cover;border-radius:15px}.album b{display:block;font-size:12px;margin-top:10px}.album small{display:block;font-size:10px;color:var(--muted);margin-top:5px}
-#status{font-size:12px;color:#b58add;margin:12px 0}#results,#favorites,#playlist,#artists{display:grid;gap:10px}
-.song{display:flex;align-items:center;gap:10px;padding:10px;background:#15121b;border:1px solid #ffffff09;border-radius:14px;min-width:0}.song img{width:53px;height:53px;object-fit:cover;border-radius:9px}
-.details{flex:1;min-width:0}.details b{font-size:12px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.details small{display:block;font-size:10px;color:var(--muted);margin-top:5px}
-.song button{border:0;background:#a855f7;color:white;border-radius:50%;width:34px;height:34px;flex-shrink:0}.song .subtle{background:transparent;color:#d69cff;font-size:17px}.song .liked{color:#ed6bd9}.empty{color:var(--muted);font-size:12px;padding:20px;text-align:center;background:var(--panel);border-radius:14px}
+.hero h2{font-size:clamp(34px,7vw,48px);line-height:1.05;letter-spacing:-2px;margin:12px 0}
+.hero p{font-size:12px;color:#ddd}
+.hero button{border:0;background:white;color:#171020;border-radius:30px;padding:13px 20px;font-weight:800;margin-top:10px}
+
+.section{margin-top:35px;scroll-margin-top:90px}
+.heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}
+.heading h2{font-size:19px;letter-spacing:-.6px;margin:0}
+.heading span{font-size:10px;color:#c58aff}
+.scroller{display:flex;gap:15px;overflow-x:auto;scrollbar-width:none}
+.scroller::-webkit-scrollbar{display:none}
+.album{width:145px;flex:0 0 145px;cursor:pointer}
+.album img{width:145px;height:145px;object-fit:cover;border-radius:15px}
+.album b{display:block;font-size:12px;margin-top:10px}
+.album small{display:block;font-size:10px;color:var(--muted);margin-top:5px}
+
+#status{font-size:12px;color:#b58add;margin:12px 0}
+#results,#favorites,#playlist,#artists{display:grid;gap:10px}
+.song{display:flex;align-items:center;gap:10px;padding:10px;background:#15121b;border:1px solid #ffffff09;border-radius:14px;min-width:0}
+.song img{width:53px;height:53px;object-fit:cover;border-radius:9px}
+.details{flex:1;min-width:0}
+.details b{font-size:12px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.details small{display:block;font-size:10px;color:var(--muted);margin-top:5px}
+.song button{border:0;background:#a855f7;color:white;border-radius:50%;width:34px;height:34px;flex-shrink:0}
+.song .subtle{background:transparent;color:#d69cff;font-size:17px}
+.song .liked{color:#ed6bd9}
+.empty{color:var(--muted);font-size:12px;padding:20px;text-align:center;background:var(--panel);border-radius:14px}
+
 .mini{position:fixed;z-index:9;bottom:75px;left:12px;right:12px;max-width:650px;margin:auto;background:#21192aee;backdrop-filter:blur(22px);border:1px solid #684285;border-radius:16px;padding:10px;display:flex;align-items:center;gap:11px}
-.mini img{width:44px;height:44px;border-radius:9px;object-fit:cover}.mini .details b{font-size:11px}.mini button{background:none;border:0;color:white;font-size:19px;padding:7px}.mini .play{background:#a855f7;border-radius:50%;width:38px;height:38px}
+.mini img{width:44px;height:44px;border-radius:9px;object-fit:cover}
+.mini .details b{font-size:11px}
+.mini button{background:none;border:0;color:white;font-size:19px;padding:7px}
+.mini .play{background:#a855f7;border-radius:50%;width:38px;height:38px}
+
 nav{position:fixed;bottom:0;left:0;width:100%;height:68px;background:#100e15f5;backdrop-filter:blur(20px);border-top:1px solid #ffffff12;display:flex;justify-content:space-around;align-items:center;z-index:10}
-nav button{background:none;border:0;color:#817989;font-size:10px;display:grid;gap:4px;justify-items:center}nav button i{font-style:normal;font-size:20px}nav button.active{color:#c17bff}
+nav button{background:none;border:0;color:#817989;font-size:10px;display:grid;gap:4px;justify-items:center}
+nav button i{font-style:normal;font-size:20px}
+nav button.active{color:#c17bff}
+
 #fullPlayer{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 10%,#48205d,#160f20 45%,#09080d 100%);z-index:20;padding:20px;display:none;flex-direction:column;align-items:center;overflow:auto}
-#fullPlayer.open{display:flex}.close{align-self:flex-start;border:0;border-radius:50%;background:#ffffff12;color:white;width:40px;height:40px;font-size:20px}
-.nowart{width:min(72vw,340px);aspect-ratio:1;object-fit:cover;border-radius:23px;margin:auto 0 28px;box-shadow:0 20px 65px #0009}.nowinfo{width:min(100%,400px)}.nowinfo h2{font-size:23px;margin:0 0 8px}.nowinfo p{font-size:13px;color:#c2b5cc;margin:0}
-.seek{width:100%;margin-top:27px;accent-color:#bd70ff}.times{display:flex;justify-content:space-between;color:#a69cad;font-size:10px}.fullcontrols{display:flex;justify-content:center;align-items:center;gap:35px;margin:20px}.fullcontrols button{background:none;color:white;border:0;font-size:27px}.fullcontrols .big{background:#b34eff;border-radius:50%;width:62px;height:62px}
-.player-actions{display:flex;justify-content:space-around;gap:10px;flex-wrap:wrap;margin:5px 0 20px}.player-actions button{background:none;border:0;color:#d8b8f3;font-size:11px}
+#fullPlayer.open{display:flex}
+.close{align-self:flex-start;border:0;border-radius:50%;background:#ffffff12;color:white;width:40px;height:40px;font-size:20px}
+.nowart{width:min(72vw,340px);aspect-ratio:1;object-fit:cover;border-radius:23px;margin:auto 0 28px;box-shadow:0 20px 65px #0009}
+.nowinfo{width:min(100%,400px)}
+.nowinfo h2{font-size:23px;margin:0 0 8px}
+.nowinfo p{font-size:13px;color:#c2b5cc;margin:0}
+.seek{width:100%;margin-top:27px;accent-color:#bd70ff}
+.times{display:flex;justify-content:space-between;color:#a69cad;font-size:10px}
+.fullcontrols{display:flex;justify-content:center;align-items:center;gap:35px;margin:20px}
+.fullcontrols button{background:none;color:white;border:0;font-size:27px}
+.fullcontrols .big{background:#b34eff;border-radius:50%;width:62px;height:62px}
+.player-actions{display:flex;justify-content:space-around;gap:10px;flex-wrap:wrap;margin:5px 0 20px}
+.player-actions button{background:none;border:0;color:#d8b8f3;font-size:11px}
+
 #toast{position:fixed;z-index:40;bottom:150px;left:50%;transform:translateX(-50%);background:#30203c;padding:12px 18px;border-radius:25px;font-size:12px;display:none;white-space:nowrap}
-.modal{position:fixed;inset:0;background:#08060df2;z-index:30;display:none;align-items:center;justify-content:center;padding:20px}.modal.open{display:flex}.modal-card{width:min(100%,390px);background:#191421;border:1px solid #684285;border-radius:22px;padding:24px}.modal-card h2{margin:0 0 8px}.modal-card p{color:#aaa;font-size:12px;line-height:1.5}.modal-card input{width:100%;padding:13px;margin:7px 0;background:#0e0c13;border:1px solid #40334b;border-radius:11px;color:white;outline:none}.modal-card .primary{width:100%;margin-top:10px}.modal-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.modal-row button{background:none;border:0;color:white;font-size:22px}.text-btn{background:none;border:0;color:#d2a3fa;font-size:12px;margin-top:13px}
+
+.modal{position:fixed;inset:0;background:#08060df2;z-index:30;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.modal-card{width:min(100%,390px);background:#191421;border:1px solid #684285;border-radius:22px;padding:24px}
+.modal-card h2{margin:0 0 8px}
+.modal-card p{color:#aaa;font-size:12px;line-height:1.5}
+.modal-card input{width:100%;padding:13px;margin:7px 0;background:#0e0c13;border:1px solid #40334b;border-radius:11px;color:white;outline:none}
+.modal-card .primary{width:100%;margin-top:10px}
+.modal-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.modal-row button{background:none;border:0;color:white;font-size:22px}
+.text-btn{background:none;border:0;color:#d2a3fa;font-size:12px;margin-top:13px}
+
 @media(min-width:700px){main{padding-top:30px}.hero{min-height:350px}}
-@media(max-width:450px){main{padding:17px}.hero{min-height:250px}.song{gap:8px;padding:8px}.song img{width:48px;height:48px}.song button{width:31px;height:31px}.account-btn{padding:9px;font-size:10px}}
+@media(max-width:450px){
+main{padding:17px}
+.hero{min-height:250px}
+.song{gap:8px;padding:8px}
+.song img{width:48px;height:48px}
+.song button{width:31px;height:31px}
+.account-btn{padding:9px;font-size:10px}
+}
 </style>
 </head>
+
 <body>
 <header>
  <div class="logo">VYBORA<span>.</span></div>
- <div class="header-actions"><button class="account-btn" id="accountButton" onclick="openAuth()">Sign in</button><div class="avatar">V</div></div>
+ <div class="header-actions">
+  <button class="account-btn" id="accountButton" onclick="openAuth()">Sign in</button>
+  <div class="avatar">V</div>
+ </div>
 </header>
+
 <main>
  <div class="eyebrow">MUSIC FOR YOUR MOMENT</div>
- <h1>Listen beyond.</h1><p class="subtitle">A world of sound, curated for you.</p>
- <form class="search" id="searchForm"><input id="query" placeholder="What do you want to hear?"><button>Search</button></form>
+ <h1>Listen beyond.</h1>
+ <p class="subtitle">A world of sound, curated for you.</p>
+
+ <form class="search" id="searchForm">
+  <input id="query" placeholder="What do you want to hear?">
+  <button>Search</button>
+ </form>
+
  <div id="status">Discover your next favourite sound.</div>
- <section class="hero"><div><div class="eyebrow">THE VYBORA COLLECTION</div><h2>Feel something<br>different.</h2><p>Your next favourite sound starts here.</p><button onclick="goTo('discover')">Explore music ↗</button></div></section>
- <section class="section" id="discover"><div class="heading"><h2>Discover</h2><span>FOR YOU ✦</span></div>
-  <div class="scroller">
-   <div class="album" onclick="searchSongs('Arijit Singh')"><img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=400"><b>Night Energy</b><small>Electronic vibes</small></div>
-   <div class="album" onclick="searchSongs('Taylor Swift')"><img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=400"><b>After Hours</b><small>Midnight mood</small></div>
-   <div class="album" onclick="searchSongs('lofi music')"><img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=400"><b>Deep Focus</b><small>Focus collection</small></div>
-   <div class="album" onclick="searchSongs('acoustic songs')"><img src="https://images.unsplash.com/photo-1510915361894-db8b60106cb1?w=400"><b>Acoustic Soul</b><small>Acoustic mood</small></div>
+
+ <section class="hero">
+  <div>
+   <div class="eyebrow">THE VYBORA COLLECTION</div>
+   <h2>Feel something<br>different.</h2>
+   <p>Your next favourite sound starts here.</p>
+   <button onclick="goTo('discover')">Explore music ↗</button>
   </div>
  </section>
- <section class="section" id="searchSection"><div class="heading"><h2>Search results</h2><span id="count"></span></div><div id="results"></div></section>
- <section class="section" id="library"><div class="heading"><h2>Your favourites ♥</h2><span>YOUR LIBRARY</span></div><div id="favorites"></div></section>
- <section class="section" id="playlists"><div class="heading"><h2>Your playlist ♫</h2><span id="playlistCount">0 SONGS</span></div><div id="playlist"></div></section>
- <section class="section" id="artistSection"><div class="heading"><h2>Artists you follow</h2></div><div id="artists"></div></section>
+
+ <section class="section" id="discover">
+  <div class="heading"><h2>Discover</h2><span>FOR YOU ✦</span></div>
+  <div class="scroller">
+   <div class="album" onclick="searchSongs('Arijit Singh')">
+    <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=400">
+    <b>Night Energy</b><small>Electronic vibes</small>
+   </div>
+   <div class="album" onclick="searchSongs('Taylor Swift')">
+    <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=400">
+    <b>After Hours</b><small>Midnight mood</small>
+   </div>
+   <div class="album" onclick="searchSongs('lofi music')">
+    <img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=400">
+    <b>Deep Focus</b><small>Focus collection</small>
+   </div>
+   <div class="album" onclick="searchSongs('acoustic songs')">
+    <img src="https://images.unsplash.com/photo-1510915361894-db8b60106cb1?w=400">
+    <b>Acoustic Soul</b><small>Acoustic mood</small>
+   </div>
+  </div>
+ </section>
+
+ <section class="section" id="searchSection">
+  <div class="heading"><h2>Search results</h2><span id="count"></span></div>
+  <div id="results"></div>
+ </section>
+
+ <section class="section" id="library">
+  <div class="heading"><h2>Your favourites ♥</h2><span>YOUR LIBRARY</span></div>
+  <div id="favorites"></div>
+ </section>
+
+ <section class="section" id="playlists">
+  <div class="heading"><h2>Your playlist ♫</h2><span id="playlistCount">0 SONGS</span></div>
+  <div id="playlist"></div>
+ </section>
+
+ <section class="section" id="artistSection">
+  <div class="heading"><h2>Artists you follow</h2></div>
+  <div id="artists"></div>
+ </section>
+
  <p style="text-align:center;color:#696171;font-size:10px;margin:40px 0">VYBORA © 2026 · MUSIC BEYOND</p>
  <p style="text-align:center;font-size:10px;color:#8c8294">Music previews and artwork provided courtesy of iTunes. <a href="https://www.apple.com/itunes/" target="_blank" rel="noopener" style="color:#c99aff">Download on iTunes</a></p>
 </main>
-<div class="mini" onclick="openPlayer()"><img id="miniArt" src="https://placehold.co/100x100/241333/ffffff?text=V" alt=""><div class="details"><b id="miniTitle">Choose your music</b><small id="miniArtist">VYBORA PLAYER</small></div><button class="play" id="miniPlay" onclick="event.stopPropagation();togglePlay()">▶</button></div>
+
+<div class="mini" onclick="openPlayer()">
+ <img id="miniArt" src="https://placehold.co/100x100/241333/ffffff?text=V" alt="">
+ <div class="details">
+  <b id="miniTitle">Choose your music</b>
+  <small id="miniArtist">VYBORA PLAYER</small>
+ </div>
+ <button class="play" id="miniPlay" onclick="event.stopPropagation();togglePlay()">▶</button>
+</div>
+
 <nav>
  <button class="active" onclick="setNav(this,'top')"><i>⌂</i>Home</button>
  <button onclick="setNav(this,'searchSection')"><i>⌕</i>Search</button>
  <button onclick="setNav(this,'library')"><i>♡</i>Library</button>
  <button onclick="setNav(this,'playlists')"><i>♫</i>Playlist</button>
 </nav>
+
 <div id="fullPlayer">
  <button class="close" onclick="closePlayer()">⌄</button>
  <img id="bigArt" class="nowart" src="https://placehold.co/400x400/241333/ffffff?text=VYBORA" alt="">
- <div class="nowinfo"><h2 id="bigTitle">VYBORA</h2><p id="bigArtist">Your music experience</p>
-  <input class="seek" id="seek" type="range" min="0" max="100" value="0"><div class="times"><span id="elapsed">0:00</span><span id="duration">0:00</span></div>
-  <div class="fullcontrols"><button onclick="previousSong()">⏮</button><button class="big" id="bigPlay" onclick="togglePlay()">▶</button><button onclick="nextSong()">⏭</button></div>
-  <div class="player-actions"><button onclick="likeCurrent()" id="fullLike">♡ Like</button><button onclick="addCurrentPlaylist()">＋ Playlist</button><button onclick="followCurrent()">＋ Follow artist</button><button onclick="openSpotifyCurrent()">Open in Spotify ↗</button></div>
+ <div class="nowinfo">
+  <h2 id="bigTitle">VYBORA</h2>
+  <p id="bigArtist">Your music experience</p>
+  <input class="seek" id="seek" type="range" min="0" max="100" value="0">
+  <div class="times"><span id="elapsed">0:00</span><span id="duration">0:00</span></div>
+  <div class="fullcontrols">
+   <button onclick="previousSong()">⏮</button>
+   <button class="big" id="bigPlay" onclick="togglePlay()">▶</button>
+   <button onclick="nextSong()">⏭</button>
+  </div>
+  <div class="player-actions">
+   <button onclick="likeCurrent()" id="fullLike">♡ Like</button>
+   <button onclick="addCurrentPlaylist()">＋ Playlist</button>
+   <button onclick="followCurrent()">＋ Follow artist</button>
+   <button onclick="openSpotifyCurrent()">Open in Spotify ↗</button>
+  </div>
   <p style="text-align:center;color:#92869b;font-size:10px">Preview audio · Full tracks open with the music provider</p>
  </div>
 </div>
-<div class="modal" id="authModal"><div class="modal-card">
- <div class="modal-row"><h2 id="authTitle">VYBORA account</h2><button onclick="closeAuth()">×</button></div>
- <p id="authHelp">Sign in to sync your favourites, playlists and followed artists across devices.</p>
- <input id="authEmail" type="email" autocomplete="email" placeholder="Email address">
- <input id="authPassword" type="password" autocomplete="current-password" placeholder="Password (at least 6 characters)">
- <button class="primary" id="authSubmit" onclick="submitAuth()">Sign in</button>
- <button class="text-btn" id="authSwitch" onclick="switchAuth()">Create an account</button>
- <button class="text-btn" onclick="resetPassword()">Forgot password?</button>
- <p id="authMessage"></p>
-</div></div>
-<div id="toast"></div><audio id="audio" preload="none"></audio>
-<!-- Firebase compat SDKs. Replace the config object below with your Firebase web app config. -->
+
+<div class="modal" id="authModal">
+ <div class="modal-card">
+  <div class="modal-row">
+   <h2 id="authTitle">VYBORA account</h2>
+   <button onclick="closeAuth()">×</button>
+  </div>
+  <p id="authHelp">Sign in to sync your favourites, playlists and followed artists across devices.</p>
+  <input id="authName" type="text" autocomplete="name" placeholder="Your name" style="display:none">
+  <input id="authEmail" type="email" autocomplete="email" placeholder="Email address">
+  <input id="authPassword" type="password" autocomplete="current-password" placeholder="Password (at least 6 characters)">
+  <button class="primary" id="authSubmit" onclick="submitAuth()">Sign in</button>
+  <button class="text-btn" id="authSwitch" onclick="switchAuth()">Create an account</button>
+  <button class="text-btn" onclick="resetPassword()">Forgot password?</button>
+  <p id="authMessage"></p>
+ </div>
+</div>
+
+<div id="toast"></div>
+<audio id="audio" preload="none"></audio>
+
+<!-- Firebase SDK -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
 <script>
+// VYBORA FIREBASE CONFIGURATION
 const firebaseConfig = {
- apiKey: "PASTE_API_KEY",
- authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
- projectId: "PASTE_PROJECT_ID",
- appId: "PASTE_APP_ID"
+ apiKey: "AIzaSyAjzqdzveJbHqoihg3laJcAOQVAWdlZ__c",
+ authDomain: "vybora-a17a1.firebaseapp.com",
+ projectId: "vybora-a17a1",
+ storageBucket: "vybora-a17a1.firebasestorage.app",
+ messagingSenderId: "928500810762",
+ appId: "1:928500810762:web:df0d8af45f307add504bf3",
+ measurementId: "G-P4FRQHPTL0"
 };
+
 let auth=null,db=null,user=null,firebaseReady=false;
-try{
- if(firebaseConfig.apiKey!=="PASTE_API_KEY" && firebaseConfig.projectId!=="PASTE_PROJECT_ID"){
-  firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.firestore();firebaseReady=true;
-  auth.onAuthStateChanged(async u=>{
-   user=u||null;updateAccountButton();
-   if(user){await loadCloudData();notify('Signed in · library synced');}
-  });
- }
-}catch(e){console.error('Firebase setup:',e);}
+
+try {
+ firebase.initializeApp(firebaseConfig);
+ auth=firebase.auth();
+ db=firebase.firestore();
+ firebaseReady=true;
+
+ auth.onAuthStateChanged(async u=>{
+  user=u||null;
+  updateAccountButton();
+
+  if(user){
+   await loadCloudData();
+   notify('Signed in · library synced');
+  }
+ });
+} catch(e) {
+ console.error('Firebase setup:',e);
+}
 
 const audio=document.getElementById('audio');
 const el=id=>document.getElementById(id);
-let songs=[],queue=[],current=-1,searchNumber=0,authMode='login';
-let favorites=readLocal('vybora-favorites'),playlist=readLocal('vybora-playlist'),followed=readLocal('vybora-followed');
-function readLocal(k){try{return JSON.parse(localStorage.getItem(k)||'[]')}catch{return []}}
-function saveLocal(){localStorage.setItem('vybora-favorites',JSON.stringify(favorites));localStorage.setItem('vybora-playlist',JSON.stringify(playlist));localStorage.setItem('vybora-followed',JSON.stringify(followed))}
-function notify(m){const t=el('toast');t.textContent=m;t.style.display='block';clearTimeout(notify.timer);notify.timer=setTimeout(()=>t.style.display='none',2300)}
-function formatTime(t){return isFinite(t)?Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'):'0:00'}
-function art(s,size='400x400'){return (s.artworkUrl100||'').replace('100x100',size)}
-function goTo(id){el(id).scrollIntoView({behavior:'smooth'})}
-function setNav(b,id){document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');if(id==='top')window.scrollTo({top:0,behavior:'smooth'});else goTo(id);if(id==='searchSection')setTimeout(()=>el('query').focus(),350)}
-function cleanTrack(s){return {trackId:s.trackId,trackName:s.trackName,artistName:s.artistName,artistId:s.artistId,artworkUrl100:s.artworkUrl100,previewUrl:s.previewUrl,trackViewUrl:s.trackViewUrl||''}}
-async function searchSongs(term){
- term=(term||el('query').value).trim();if(!term)return notify('Enter a song or artist name');
- const n=++searchNumber;el('status').textContent='Searching the music catalogue...';el('results').innerHTML='';
- try{
-  const r=await fetch('https://itunes.apple.com/search?term='+encodeURIComponent(term)+'&entity=song&limit=40&country=IN');
-  if(!r.ok)throw Error('Search failed');const d=await r.json();if(n!==searchNumber)return;
-  songs=d.results.filter(x=>x.previewUrl).map(cleanTrack);queue=songs;current=-1;renderSongs(songs,'results');
-  el('count').textContent=songs.length+' TRACKS';el('status').textContent=songs.length?'Available previews · Choose a track to play.':'No playable previews found. Try another search.';
- }catch(e){if(n===searchNumber)el('status').textContent='Could not reach the music catalogue. Check your connection and retry.'}
-}
-function rowFor(s,where){
- const row=document.createElement('div');row.className='song';const img=document.createElement('img');img.src=art(s,'200x200');img.alt='';img.loading='lazy';
- const details=document.createElement('div');details.className='details';const b=document.createElement('b');b.textContent=s.trackName;const small=document.createElement('small');small.textContent=s.artistName;details.append(b,small);
- const like=document.createElement('button');like.className='subtle'+(favorites.some(x=>x.trackId===s.trackId)?' liked':'');like.textContent=favorites.some(x=>x.trackId===s.trackId)?'♥':'♡';like.title='Like';like.onclick=()=>toggleFavorite(s);
- const add=document.createElement('button');add.className='subtle';add.textContent='+';add.title='Add to playlist';add.onclick=()=>addPlaylist(s);
- const play=document.createElement('button');play.textContent='▶';play.title='Play preview';play.onclick=()=>playSong(s,where);
- const spotify=document.createElement('button');spotify.className='subtle';spotify.textContent='↗';spotify.title='Find on Spotify';spotify.onclick=()=>window.open('https://open.spotify.com/search/'+encodeURIComponent(s.trackName+' '+s.artistName),'_blank','noopener');
- row.append(img,details,like,add,play,spotify);return row;
-}
-function renderSongs(list,id){const box=el(id);box.innerHTML='';if(!list.length){box.innerHTML='<div class="empty">Nothing here yet. Your music will appear here.</div>';return}list.forEach(s=>box.append(rowFor(s,id)))}
-function renderAll(){
- renderSongs(favorites,'favorites');renderSongs(playlist,'playlist');el('playlistCount').textContent=playlist.length+' SONGS';
- const box=el('artists');box.innerHTML='';if(!followed.length){box.innerHTML='<div class="empty">Artists you follow will appear here.</div>';return}
- followed.forEach(a=>{const row=document.createElement('div');row.className='song';const d=document.createElement('div');d.className='details';const b=document.createElement('b');b.textContent=a.name;const sm=document.createElement('small');sm.textContent='Followed artist';d.append(b,sm);const btn=document.createElement('button');btn.className='subtle';btn.textContent='✓';btn.onclick=()=>{followed=followed.filter(x=>x.id!==a.id);persist();renderAll();notify('Artist unfollowed')};row.append(d,btn);box.append(row)})
-}
-function playSong(s,where){queue=where==='favorites'?favorites:where==='playlist'?playlist:songs;current=queue.findIndex(x=>x.trackId===s.trackId);loadSong(s)}
-function loadSong(s){if(!s||!s.previewUrl)return;audio.pause();audio.src=s.previewUrl;audio.load();el('miniArt').src=art(s,'200x200');el('bigArt').src=art(s,'600x600');el('miniTitle').textContent=s.trackName;el('miniArtist').textContent=s.artistName;el('bigTitle').textContent=s.trackName;el('bigArtist').textContent=s.artistName;updateLike();audio.play().catch(()=>notify('Tap play to start the preview'))}
-function togglePlay(){if(!audio.src){if(songs.length)playSong(songs[0],'results');else notify('Search for music first');return}if(audio.paused)audio.play().catch(()=>notify('Playback could not start'));else audio.pause()}
-function nextSong(){if(queue.length){current=(current+1)%queue.length;loadSong(queue[current])}}
-function previousSong(){if(queue.length){if(audio.currentTime>3){audio.currentTime=0;return}current=(current-1+queue.length)%queue.length;loadSong(queue[current])}}
-function persist(){saveLocal();if(user)saveCloudData()}
-function toggleFavorite(s){const yes=favorites.some(x=>x.trackId===s.trackId);favorites=yes?favorites.filter(x=>x.trackId!==s.trackId):[cleanTrack(s),...favorites];persist();renderAll();updateLike();notify(yes?'Removed from favourites':'Added to favourites ♥')}
-function likeCurrent(){if(current>=0&&queue[current])toggleFavorite(queue[current])}
-function updateLike(){if(current<0||!queue[current])return;el('fullLike').textContent=favorites.some(x=>x.trackId===queue[current].trackId)?'♥ Liked':'♡ Like'}
-function addPlaylist(s){if(playlist.some(x=>x.trackId===s.trackId))return notify('Already in your playlist');playlist.push(cleanTrack(s));persist();renderAll();notify('Added to playlist ♫')}
-function addCurrentPlaylist(){if(current>=0&&queue[current])addPlaylist(queue[current])}
-function followCurrent(){if(current<0||!queue[current])return;const s=queue[current],id=s.artistId;if(followed.some(x=>x.id===id)){followed=followed.filter(x=>x.id!==id);notify('Artist unfollowed')}else{followed.push({id,name:s.artistName});notify('Artist followed ✓')}persist();renderAll()}
-function openSpotifyCurrent(){if(current>=0&&queue[current])window.open('https://open.spotify.com/search/'+encodeURIComponent(queue[current].trackName+' '+queue[current].artistName),'_blank','noopener')}
-function openPlayer(){el('fullPlayer').classList.add('open')}function closePlayer(){el('fullPlayer').classList.remove('open')}
-audio.addEventListener('play',()=>{el('bigPlay').textContent='Ⅱ';el('miniPlay').textContent='Ⅱ'});audio.addEventListener('pause',()=>{el('bigPlay').textContent='▶';el('miniPlay').textContent='▶'});audio.addEventListener('ended',nextSong);
-audio.addEventListener('loadedmetadata',()=>el('duration').textContent=formatTime(audio.duration));
-audio.addEventListener('timeupdate',()=>{el('seek').value=audio.duration?audio.currentTime/audio.duration*100:0;el('elapsed').textContent=formatTime(audio.currentTime)});
-el('seek').addEventListener('input',e=>{if(audio.duration)audio.currentTime=audio.duration*Number(e.target.value)/100});
-el('searchForm').addEventListener('submit',e=>{e.preventDefault();searchSongs(el('query').value)});
 
-function openAuth(){if(user){if(confirm('Sign out of VYBORA?'))auth.signOut();return}el('authModal').classList.add('open');el('authMessage').textContent=''}
-function closeAuth(){el('authModal').classList.remove('open')}
-function switchAuth(){authMode=authMode==='login'?'signup':'login';el('authTitle').textContent=authMode==='login'?'Welcome back':'Create your account';el('authSubmit').textContent=authMode==='login'?'Sign in':'Create account';el('authSwitch').textContent=authMode==='login'?'Create an account':'I already have an account';el('authMessage').textContent=''}
+let songs=[],queue=[],current=-1,searchNumber=0,authMode='login';
+
+let favorites=readLocal('vybora-favorites');
+let playlist=readLocal('vybora-playlist');
+let followed=readLocal('vybora-followed');
+
+function readLocal(k){
+ try{return JSON.parse(localStorage.getItem(k)||'[]')}
+ catch{return []}
+}
+
+function saveLocal(){
+ localStorage.setItem('vybora-favorites',JSON.stringify(favorites));
+ localStorage.setItem('vybora-playlist',JSON.stringify(playlist));
+ localStorage.setItem('vybora-followed',JSON.stringify(followed));
+}
+
+function notify(m){
+ const t=el('toast');
+ t.textContent=m;
+ t.style.display='block';
+ clearTimeout(notify.timer);
+ notify.timer=setTimeout(()=>t.style.display='none',2300);
+}
+
+function formatTime(t){
+ return isFinite(t)?Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'):'0:00';
+}
+
+function art(s,size='400x400'){
+ return (s.artworkUrl100||'').replace('100x100',size);
+}
+
+function goTo(id){
+ el(id).scrollIntoView({behavior:'smooth'});
+}
+
+function setNav(b,id){
+ document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+ b.classList.add('active');
+ if(id==='top')window.scrollTo({top:0,behavior:'smooth'});
+ else goTo(id);
+ if(id==='searchSection')setTimeout(()=>el('query').focus(),350);
+}
+
+function cleanTrack(s){
+ return {
+  trackId:s.trackId,
+  trackName:s.trackName,
+  artistName:s.artistName,
+  artistId:s.artistId,
+  artworkUrl100:s.artworkUrl100,
+  previewUrl:s.previewUrl,
+  trackViewUrl:s.trackViewUrl||''
+ };
+}
+
+// MUSIC SEARCH
+async function searchSongs(term){
+ term=(term||el('query').value).trim();
+ if(!term)return notify('Enter a song or artist name');
+
+ const n=++searchNumber;
+ el('status').textContent='Searching the music catalogue...';
+ el('results').innerHTML='';
+
+ try {
+  const r=await fetch('https://itunes.apple.com/search?term='+encodeURIComponent(term)+'&entity=song&limit=40&country=IN');
+  if(!r.ok)throw Error('Search failed');
+
+  const d=await r.json();
+  if(n!==searchNumber)return;
+
+  songs=d.results.filter(x=>x.previewUrl).map(cleanTrack);
+  queue=songs;
+  current=-1;
+
+  renderSongs(songs,'results');
+  el('count').textContent=songs.length+' TRACKS';
+  el('status').textContent=songs.length?'Available previews · Choose a track to play.':'No playable previews found. Try another search.';
+ } catch(e) {
+  if(n===searchNumber)el('status').textContent='Could not reach the music catalogue. Check your connection and retry.';
+ }
+}
+
+// SONG ROWS
+function rowFor(s,where){
+ const row=document.createElement('div');
+ row.className='song';
+
+ const img=document.createElement('img');
+ img.src=art(s,'200x200');
+ img.alt='';
+ img.loading='lazy';
+
+ const details=document.createElement('div');
+ details.className='details';
+
+ const b=document.createElement('b');
+ b.textContent=s.trackName;
+
+ const small=document.createElement('small');
+ small.textContent=s.artistName;
+
+ details.append(b,small);
+
+ const like=document.createElement('button');
+ like.className='subtle'+(favorites.some(x=>x.trackId===s.trackId)?' liked':'');
+ like.textContent=favorites.some(x=>x.trackId===s.trackId)?'♥':'♡';
+ like.title='Like';
+ like.onclick=()=>toggleFavorite(s);
+
+ const add=document.createElement('button');
+ add.className='subtle';
+ add.textContent='+';
+ add.title='Add to playlist';
+ add.onclick=()=>addPlaylist(s);
+
+ const play=document.createElement('button');
+ play.textContent='▶';
+ play.title='Play preview';
+ play.onclick=()=>playSong(s,where);
+
+ const spotify=document.createElement('button');
+ spotify.className='subtle';
+ spotify.textContent='↗';
+ spotify.title='Find on Spotify';
+ spotify.onclick=()=>window.open('https://open.spotify.com/search/'+encodeURIComponent(s.trackName+' '+s.artistName),'_blank','noopener');
+
+ row.append(img,details,like,add,play,spotify);
+ return row;
+}
+
+function renderSongs(list,id){
+ const box=el(id);
+ box.innerHTML='';
+
+ if(!list.length){
+  box.innerHTML='<div class="empty">Nothing here yet. Your music will appear here.</div>';
+  return;
+ }
+
+ list.forEach(s=>box.append(rowFor(s,id)));
+}
+
+function renderAll(){
+ renderSongs(favorites,'favorites');
+ renderSongs(playlist,'playlist');
+
+ el('playlistCount').textContent=playlist.length+' SONGS';
+
+ const box=el('artists');
+ box.innerHTML='';
+
+ if(!followed.length){
+  box.innerHTML='<div class="empty">Artists you follow will appear here.</div>';
+  return;
+ }
+
+ followed.forEach(a=>{
+  const row=document.createElement('div');
+  row.className='song';
+
+  const d=document.createElement('div');
+  d.className='details';
+
+  const b=document.createElement('b');
+  b.textContent=a.name;
+
+  const sm=document.createElement('small');
+  sm.textContent='Followed artist';
+
+  d.append(b,sm);
+
+  const btn=document.createElement('button');
+  btn.className='subtle';
+  btn.textContent='✓';
+
+  btn.onclick=()=>{
+   followed=followed.filter(x=>x.id!==a.id);
+   persist();
+   renderAll();
+   notify('Artist unfollowed');
+  };
+
+  row.append(d,btn);
+  box.append(row);
+ });
+}
+
+// AUDIO PLAYER
+function playSong(s,where){
+ queue=where==='favorites'?favorites:where==='playlist'?playlist:songs;
+ current=queue.findIndex(x=>x.trackId===s.trackId);
+ loadSong(s);
+}
+
+function loadSong(s){
+ if(!s||!s.previewUrl)return;
+
+ audio.pause();
+ audio.src=s.previewUrl;
+ audio.load();
+
+ el('miniArt').src=art(s,'200x200');
+ el('bigArt').src=art(s,'600x600');
+
+ el('miniTitle').textContent=s.trackName;
+ el('miniArtist').textContent=s.artistName;
+ el('bigTitle').textContent=s.trackName;
+ el('bigArtist').textContent=s.artistName;
+
+ updateLike();
+ audio.play().catch(()=>notify('Tap play to start the preview'));
+}
+
+function togglePlay(){
+ if(!audio.src){
+  if(songs.length)playSong(songs[0],'results');
+  else notify('Search for music first');
+  return;
+ }
+
+ if(audio.paused)audio.play().catch(()=>notify('Playback could not start'));
+ else audio.pause();
+}
+
+function nextSong(){
+ if(queue.length){
+  current=(current+1)%queue.length;
+  loadSong(queue[current]);
+ }
+}
+
+function previousSong(){
+ if(queue.length){
+  if(audio.currentTime>3){
+   audio.currentTime=0;
+   return;
+  }
+
+  current=(current-1+queue.length)%queue.length;
+  loadSong(queue[current]);
+ }
+}
+
+// FAVOURITES AND PLAYLISTS
+function persist(){
+ saveLocal();
+ if(user)saveCloudData();
+}
+
+function toggleFavorite(s){
+ const yes=favorites.some(x=>x.trackId===s.trackId);
+
+ favorites=yes
+  ?favorites.filter(x=>x.trackId!==s.trackId)
+  :[cleanTrack(s),...favorites];
+
+ persist();
+ renderAll();
+ updateLike();
+
+ notify(yes?'Removed from favourites':'Added to favourites ♥');
+}
+
+function likeCurrent(){
+ if(current>=0&&queue[current])toggleFavorite(queue[current]);
+}
+
+function updateLike(){
+ if(current<0||!queue[current])return;
+
+ el('fullLike').textContent=
+  favorites.some(x=>x.trackId===queue[current].trackId)
+  ?'♥ Liked':'♡ Like';
+}
+
+function addPlaylist(s){
+ if(playlist.some(x=>x.trackId===s.trackId))
+  return notify('Already in your playlist');
+
+ playlist.push(cleanTrack(s));
+ persist();
+ renderAll();
+ notify('Added to playlist ♫');
+}
+
+function addCurrentPlaylist(){
+ if(current>=0&&queue[current])addPlaylist(queue[current]);
+}
+
+function followCurrent(){
+ if(current<0||!queue[current])return;
+
+ const s=queue[current];
+ const id=s.artistId;
+
+ if(followed.some(x=>x.id===id)){
+  followed=followed.filter(x=>x.id!==id);
+  notify('Artist unfollowed');
+ }else{
+  followed.push({id,name:s.artistName});
+  notify('Artist followed ✓');
+ }
+
+ persist();
+ renderAll();
+}
+
+function openSpotifyCurrent(){
+ if(current>=0&&queue[current]){
+  window.open('https://open.spotify.com/search/'+encodeURIComponent(queue[current].trackName+' '+queue[current].artistName),'_blank','noopener');
+ }
+}
+
+// PLAYER CONTROLS
+function openPlayer(){
+ el('fullPlayer').classList.add('open');
+}
+
+function closePlayer(){
+ el('fullPlayer').classList.remove('open');
+}
+
+audio.addEventListener('play',()=>{
+ el('bigPlay').textContent='Ⅱ';
+ el('miniPlay').textContent='Ⅱ';
+});
+
+audio.addEventListener('pause',()=>{
+ el('bigPlay').textContent='▶';
+ el('miniPlay').textContent='▶';
+});
+
+audio.addEventListener('ended',nextSong);
+
+audio.addEventListener('loadedmetadata',()=>{
+ el('duration').textContent=formatTime(audio.duration);
+});
+
+audio.addEventListener('timeupdate',()=>{
+ el('seek').value=audio.duration?audio.currentTime/audio.duration*100:0;
+ el('elapsed').textContent=formatTime(audio.currentTime);
+});
+
+el('seek').addEventListener('input',e=>{
+ if(audio.duration)audio.currentTime=audio.duration*Number(e.target.value)/100;
+});
+
+el('searchForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ searchSongs(el('query').value);
+});
+
+// FIREBASE AUTHENTICATION
+function openAuth(){
+ if(user){
+  if(confirm('Sign out of VYBORA?'))auth.signOut();
+  return;
+ }
+
+ el('authModal').classList.add('open');
+ el('authMessage').textContent='';
+}
+
+function closeAuth(){
+ el('authModal').classList.remove('open');
+}
+
+function switchAuth(){
+ authMode=authMode==='login'?'signup':'login';
+
+ el('authTitle').textContent=authMode==='login'?'Welcome back':'Create your account';
+ el('authSubmit').textContent=authMode==='login'?'Sign in':'Create account';
+ el('authSwitch').textContent=authMode==='login'?'Create an account':'I already have an account';
+
+ el('authName').style.display=authMode==='signup'?'block':'none';
+ el('authPassword').autocomplete=authMode==='signup'?'new-password':'current-password';
+
+ el('authMessage').textContent='';
+}
+
 async function submitAuth(){
- if(!firebaseReady){el('authMessage').textContent='Add your Firebase config in index.html first.';return}
- const email=el('authEmail').value.trim(),password=el('authPassword').value;
- if(!email||password.length<6){el('authMessage').textContent='Enter a valid email and a password with at least 6 characters.';return}
+ if(!firebaseReady){
+  el('authMessage').textContent='Firebase is not connected. Check your configuration.';
+  return;
+ }
+
+ const email=el('authEmail').value.trim();
+ const password=el('authPassword').value;
+ const name=el('authName').value.trim();
+
+ if(!email||password.length<6){
+  el('authMessage').textContent='Enter a valid email and a password with at least 6 characters.';
+  return;
+ }
+
+ if(authMode==='signup'&&!name){
+  el('authMessage').textContent='Please enter your name.';
+  return;
+ }
+
  el('authSubmit').disabled=true;
- try{if(authMode==='signup')await auth.createUserWithEmailAndPassword(email,password);else await auth.signInWithEmailAndPassword(email,password);closeAuth();notify('Account connected')}
- catch(e){el('authMessage').textContent=e.message}
- finally{el('authSubmit').disabled=false}
+
+ try {
+  if(authMode==='signup'){
+   const result=await auth.createUserWithEmailAndPassword(email,password);
+
+   await result.user.updateProfile({displayName:name});
+
+   await db.collection('users').doc(result.user.uid).set({
+    name:name,
+    email:email,
+    favorites:[],
+    playlist:[],
+    followed:[],
+    createdAt:firebase.firestore.FieldValue.serverTimestamp()
+   });
+
+  }else{
+   await auth.signInWithEmailAndPassword(email,password);
+  }
+
+  closeAuth();
+  notify('Welcome to VYBORA 🎧');
+
+ }catch(e){
+  console.error(e);
+  el('authMessage').textContent=e.message;
+ }finally{
+  el('authSubmit').disabled=false;
+ }
 }
-async function resetPassword(){if(!firebaseReady)return notify('Configure Firebase first');const email=el('authEmail').value.trim();if(!email)return notify('Enter your email first');try{await auth.sendPasswordResetEmail(email);el('authMessage').textContent='Password reset email sent.'}catch(e){el('authMessage').textContent=e.message}}
-function updateAccountButton(){el('accountButton').textContent=user?'Sign out':'Sign in'}
+
+async function resetPassword(){
+ if(!firebaseReady)return notify('Configure Firebase first');
+
+ const email=el('authEmail').value.trim();
+
+ if(!email)return notify('Enter your email first');
+
+ try {
+  await auth.sendPasswordResetEmail(email);
+  el('authMessage').textContent='Password reset email sent.';
+ }catch(e){
+  el('authMessage').textContent=e.message;
+ }
+}
+
+function updateAccountButton(){
+ el('accountButton').textContent=user?'Sign out':'Sign in';
+ el('avatar').textContent=user?(user.displayName||user.email||'V').charAt(0).toUpperCase():'V';
+}
+
+// FIREBASE CLOUD LIBRARY
 async function loadCloudData(){
- try{const snap=await db.collection('users').doc(user.uid).get();if(snap.exists){const d=snap.data();favorites=d.favorites||[];playlist=d.playlist||[];followed=d.followed||[];saveLocal();renderAll()}}
- catch(e){console.error(e);notify('Could not sync cloud library')}
+ try {
+  const snap=await db.collection('users').doc(user.uid).get();
+
+  if(snap.exists){
+   const d=snap.data();
+
+   favorites=d.favorites||[];
+   playlist=d.playlist||[];
+   followed=d.followed||[];
+
+   saveLocal();
+   renderAll();
+  }
+ }catch(e){
+  console.error(e);
+  notify('Could not sync cloud library');
+ }
 }
+
 async function saveCloudData(){
  if(!user||!db)return;
- try{await db.collection('users').doc(user.uid).set({favorites,playlist,followed,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true})}
- catch(e){console.error(e);notify('Cloud sync failed; saved on this device')}
+
+ try {
+  await db.collection('users').doc(user.uid).set({
+   favorites,
+   playlist,
+   followed,
+   updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+  },{merge:true});
+
+ }catch(e){
+  console.error(e);
+  notify('Cloud sync failed; saved on this device');
+ }
 }
+
+// INITIALIZE
 renderAll();
-if(!firebaseReady)el('status').textContent='Music ready · Add Firebase configuration to enable account sync.';
+
+if(!firebaseReady){
+ el('status').textContent='Firebase connection failed. Check your configuration.';
+}else{
+ el('status').textContent='VYBORA connected · Discover your next favourite sound.';
+}
+
 searchSongs('popular music');
 </script>
 </body>
